@@ -1,0 +1,27 @@
+Pratham Patel — individual output-formatting contribution from a collaborative ORF Finder coursework project.
+Selected source excerpt; depends on the group application data structures; not a standalone program.
+
+def format_codons(dna):
+    """Formats DNA sequence into codons (15 per line)."""
+    codons = [dna[i:i+3] for i in range(0, len(dna) - 2, 3)] #Split sequence into codons (groups of 3 bases)
+    if len(dna) % 3 != 0:
+        codons.append(dna[-(len(dna) % 3):]) 
+    
+    lines = []
+    for i in range(0, len(codons), 15): #Group codons into lines of maximum 15 codons
+        lines.append(' '.join(codons[i:i+15])) 
+    
+    return '\n'.join(lines)
+
+def print_orf(header, frame, pos, length, seq):
+    """Prints a single ORF in FASTA format."""
+    print(f">{header} | FRAME = {frame} POS = {pos} LEN = {length}")
+    print(format_codons(seq))
+    print()
+
+def print_all_orfs(header, orfs):
+    """Prints all ORFs for a given sequence."""
+    if not orfs:
+        return
+    for frame, pos, length, seq in orfs:
+        print_orf(header, frame, pos, length, seq)
